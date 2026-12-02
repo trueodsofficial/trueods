@@ -5,6 +5,14 @@
 
 [Home](../README.md) · [Quick Start](QUICKSTART.md) · [Editions](EDITIONS.md) · [Support](SUPPORT.md)
 
+### 2026-12-02 · 1.2.0 (build 78) update preview
+
+- The optional **RT Fidelity** renderer supports fixed-exposure, 360° top/bottom stereo. Both editions support single-workstation jobs through **Render With Editor Closed**. Use **Watch** to follow the two stages. Distributed also supports assigning RT Fidelity frame ranges to multiple machines.
+- **Deferred** adds panorama view-count options. Higher counts can reduce noise in reflections and lighting and increase render time.
+- **Smooth Fog Under MegaLights** is a new Deferred option. Check shots that depend on volumetric shadows when enabling it.
+
+[View the hangar and ward comparisons and timings](../README.md)
+
 ### 2026-10-13 — TrueODS base edition available on Fab
 
 The base TrueODS edition is now available on Fab, alongside TrueODS Distributed.

@@ -13,6 +13,27 @@ High-resolution **360° ODS and VR180 ODS rendering for Unreal Engine**. Create 
 >
 > Supported: **Unreal Engine 5.7 and 5.8 · Windows 64-bit · Movie Render Queue**.
 
+## 1.2.0 preview
+
+**Deferred with Lumen** remains the recommended workflow for fast, seamless stereo panoramas. In our 8K stereo tests, the ward averaged **1m 53s per frame** and the hangar **2m 31s**. Each eye is 8192 × 4096. The images below switch between the left and right eyes of a single frame to show parallax.
+
+![Deferred with Lumen: left and right eyes of the ward and hangar renders](media/showcase/1.2.0/lumen-stereo.en.gif)
+
+**RT Fidelity** is a new optional renderer for **360° top/bottom stereo**. In our hangar and ward shots, it retained detail comparable to Unreal Engine Path Tracing at 128 samples. Some flicker remained at 128 samples in the light on the hangar wall and across the ward ceiling. Both areas held steadier with RT Fidelity at about one-third of the render time.
+
+| 8K stereo sequence | Deferred with Lumen | RT Fidelity | UE Path Tracing, 128 samples | UE Path Tracing, 32 samples |
+| --- | ---: | ---: | ---: | ---: |
+| Ward | 1m 53s | 16m 55s | 55m 30s | 14m 09s |
+| Hangar | 2m 31s | 14m 06s | 42m 10s | 10m 56s |
+
+Average time per stereo frame is the elapsed time for the full job divided by 28 rendered frames, including 24 delivered frames. The hangar RT Fidelity and Path Tracing tests ran on a single RTX 5090.
+
+[Ward panorama and timings](media/showcase/1.2.0/ward.en.jpg) · [Hangar panorama and timings](media/showcase/1.2.0/hangar.en.jpg) · [Seamless volumetrics across the ship deck](media/showcase/1.2.0/dk-volumetrics.en.jpg)
+
+[Watch the hangar detail](media/showcase/1.2.0/hangar-stability.en.webp) · [Watch the ward detail](media/showcase/1.2.0/ward-stability.en.webp) · [1.2.0 update notes](docs/CHANGELOG.md)
+
+Both clips compare RT Fidelity with Path Tracing at 32 and 128 samples over 24 consecutive frames at the original 30 fps. Special thanks to Mulan2125 for helping test TrueODS.
+
 ## Four capabilities. Both editions.
 
 | Capability | What it gives you |
@@ -27,8 +48,6 @@ Supported volume types include **height fog and volumetric fog, mesh-based volum
 Niagara sprites and ribbons render seamlessly with default settings, using either CPU or GPU simulation. No additional configuration is needed. Particle cards for steam, rain, airborne dust and smoke, as well as custom fog effects, are also supported.
 
 **8K 360° stereo in these examples:** **8192 × 4096 per eye**, or **8192 × 8192** in a combined top/bottom frame. Render times depend on the scene, settings and GPU; use a short test render from your own project to estimate the time needed for the full sequence.
-
-<sub>The benchmark figures on this page were measured with plugin Version 67 (v12).</sub>
 
 ## Sample downloads
 

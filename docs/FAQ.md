@@ -81,7 +81,7 @@ If an EXR looks different from a PNG, first check the viewer's linear input inte
 
 Supported engines are **Unreal Engine 5.7 and 5.8**, on the **Windows 64-bit editor** only, with **Movie Render Queue, DX12 / SM6, and Deferred**. Fab provides a separate package for each engine version; pick your engine version in the launcher when you install.
 
-The documented workflow covers 360 and 180 (VR180 ODS) equirectangular stereo, top/bottom or side by side. The **True ODS Panoramic** settings also offer the **Path Tracing** renderer (**Rendering > Renderer**), mono output (**Stereo** turned off), and cube-face output (**Format > Projection: Cubemap Faces**). These have not been through the same validation as the Deferred stereo workflow; test them on a short range before production. Depth, normal, and mask passes are not promised here. Linux, macOS, and packaged games are not current workflow targets.
+The documented workflow covers 360 and 180 (VR180 ODS) equirectangular stereo, top/bottom or side by side. The **True ODS Panoramic** settings also offer the **Path Tracing** renderer (**Rendering > Renderer**), mono output (**Stereo** turned off), and cube-face output (**Format > Projection: Cubemap Faces**). These have not been through the same validation as the Deferred stereo workflow; test them on a short range before production. Deferred equirectangular output supports Depth, World Normal, World Position and Custom Stencil as lossless EXR passes. Linux, macOS, and packaged games are not current workflow targets.
 
 Test third-party materials, hair, water, particles, and other special effects on a short sequence first. Real parallax, occlusion, and view-dependent reflections can legitimately differ between eyes; identical images are not the test for correct stereo.
 
@@ -93,9 +93,9 @@ This is a known limitation. UE 5.8 adds **Method** (Filmic / Standard ACES) unde
 
 There is no universal time per frame or VRAM threshold. Resolution, sampling, supersampling, scene, effects, hardware, and background load all affect cost.
 
-Follow the [Quick Start](QUICKSTART.md), then test ordinary and demanding 8K frames. **VRAM Mode** offers memory/time trade-offs, not fixed ratios for total memory or speed. Read benchmark figures together with their hardware, scene category, settings, and measurement scope. The published render times were measured on Unreal Engine 5.7 with the default TSR anti-aliasing.
+Follow the [Quick Start](QUICKSTART.md), then test ordinary and demanding 8K frames. **VRAM Mode** offers memory/time trade-offs, not fixed ratios for total memory or speed. Read benchmark figures together with their hardware, scene category, settings, and measurement scope. The earlier sample scenes were timed in Unreal Engine 5.7 with the default TSR anti-aliasing.
 
-Published benchmark figures were measured with plugin **Version 67 (v12)**.
+For the 1.2.0 preview, see the [ward and hangar results](../README.md). Each value is the full job time divided by 28 rendered stereo frames.
 
 ### Are the base TrueODS edition and TrueODS Distributed the same as Fab Personal / Professional?
 

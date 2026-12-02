@@ -330,9 +330,10 @@ The parameters below follow the plugin panel from top to bottom. Each entry says
 - **Analyze Scene & Sequence (Pre-flight)** (button): the scene check in section 5. Run from this button, it does **not** check the sequence. To check the sequence too, use the menu entry of the same name.
 - **Renderer** (default **Deferred (recommended)**):
     - **Deferred** is fast and right for almost every job.
-    - **Path Tracing** gives reference-quality light and reflections, but takes hours per frame instead of minutes. Path Tracing must already be enabled in the project, or the job stops.
+    - **Path Tracing** uses Unreal Engine Path Tracing. Frame time depends on the sample count and scene. Enable Path Tracing in the project before rendering.
+    - **RT Fidelity** (new in 1.2.0) supports fixed-exposure, 360° top/bottom stereo sequences. Select it, start a single-workstation job with **Render With Editor Closed**, then open **Watch** to monitor both stages. Distributed users can assign ranges in **TrueODS Distributed → Multi-Machine Rendering**.
 
-    Both renderers produce correct stereo. With Path Tracing, these rows are hidden:
+    With Path Tracing, these rows are hidden:
 
     - Samples Per Pane and Thin Detail Stability;
     - Warm Up Before First Frame, with its Warm Up Frames / Warm Up Sparse Stride / Warm Up Full Frames rows;
@@ -379,7 +380,7 @@ The parameters below follow the plugin panel from top to bottom. Each entry says
 
 *Render Passes, Simulation, Performance and Diagnostics, at their defaults. Performance's Advanced group is expanded in this capture; Diagnostics is collapsed.*
 
-- **Render Passes**: shows only the text "In development"; this feature is not available yet and has nothing to set.
+- **Render Passes** exports any selected **Depth, World Normal, World Position and Custom Stencil** passes as lossless EXR files for Deferred equirectangular output.
 - **Simulation Warmup Frames** (default 90): frames simulated before the first written frame.
     - Particles, weather and falling debris start empty in an offline render and need simulation time to look as they do on screen.
     - It runs once per job, so a continuous frame range stays continuous.

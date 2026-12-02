@@ -80,7 +80,7 @@ EXR 与 PNG 外观不同，通常需要先检查读取软件的线性输入解�
 
 支持 **Unreal Engine 5.7 与 5.8**，仅限 **Windows 64 位编辑器**，配合 **Movie Render Queue、DX12 / SM6、Deferred** 使用。Fab 为每个引擎版本提供单独的插件包，在启动器中选择你的引擎版本安装即可。
 
-360 与 180（VR180 ODS）等距柱状双眼输出、上下或左右布局是文档介绍的工作流。**True ODS Panoramic** 设置中还提供 **Path Tracing** 渲染器（**Rendering > Renderer**）、非立体输出（关闭 **Stereo**）和立方面输出（**Format > Projection: Cubemap Faces**）；这些选项尚未经过与 Deferred 双眼流程同等的验证，正式使用前请先做短范围测试。Depth / Normals / Masks 不在本页承诺的功能范围内。Linux、macOS、打包游戏也不是当前目标流程。
+360 与 180（VR180 ODS）等距柱状双眼输出、上下或左右布局是文档介绍的工作流。**True ODS Panoramic** 设置中还提供 **Path Tracing** 渲染器（**Rendering > Renderer**）、非立体输出（关闭 **Stereo**）和立方面输出（**Format > Projection: Cubemap Faces**）；这些选项尚未经过与 Deferred 双眼流程同等的验证，正式使用前请先做短范围测试。在 Deferred 等距柱状全景输出中，可导出 Depth、World Normal、World Position、Custom Stencil 四项无损 EXR 通道。Linux、macOS、打包游戏也不是当前目标流程。
 
 使用第三方材质、毛发、水面、粒子或其他特殊效果时，先做短测试。真实视差、遮挡与视角相关反射本来就可能使左右眼不同；两眼完全相同不是立体正确的判断标准。
 
@@ -92,9 +92,9 @@ EXR 与 PNG 外观不同，通常需要先检查读取软件的线性输入解�
 
 没有适用于全部场景的固定秒数或显存门槛。分辨率、采样、超采样、场景、特效、硬件与后台负载都会影响速度和资源需求。
 
-先按[快速上手](QUICKSTART.zh-CN.md)渲染单帧，再测试 8K 的普通帧与最重帧。**VRAM Mode** 可调整内存与耗时的取舍；它不保证整机内存或速度的固定比例。公布的测试数据需要结合其硬件、场景类别、设置和测量范围阅读；公布的渲染耗时均在 Unreal Engine 5.7 上、使用默认的 TSR 抗锯齿测得。
+先按[快速上手](QUICKSTART.zh-CN.md)渲染单帧，再测试 8K 的普通帧与最重帧。**VRAM Mode** 可调整内存与耗时的取舍；它不保证整机内存或速度的固定比例。公布的测试数据需要结合其硬件、场景类别、设置和测量范围阅读；早期示例的耗时在 Unreal Engine 5.7 上使用默认 TSR 测得。
 
-已公布的性能数据使用插件 **Version 67（v12）** 实测。
+1.2.0 预览的机库与病房测试按完整作业耗时除以实际渲染的 28 帧。[查看四档实测数据](../README.zh-CN.md)。
 
 ### TrueODS 基础版 / 分布式渲染版与 Fab Personal / Professional 是一回事吗？
 

@@ -319,9 +319,10 @@ MRQ Output 里提前的那 64 帧，就是为第 2、3 种预留的。
 - **Analyze Scene & Sequence (Pre-flight)**（按钮）：场景预检，见第 5 节。注意：从这个按钮运行时**不会检查序列**，要连同序列一起检查，请用菜单栏里的同名入口。
 - **Renderer**（默认 **Deferred (recommended)**）：
     - **Deferred**：速度快，几乎所有任务都用它。
-    - **Path Tracing**：光照和反射可以作为参考级质量，但每帧要几小时而不是几分钟；需要工程里已经启用 Path Tracing，否则任务会停止。
+    - **Path Tracing** 使用 UE 内置路径追踪。耗时随采样数和场景变化，项目需先启用 Path Tracing。
+    - **RT Fidelity**（1.2.0 新增）适用于固定曝光的 360° 上下双目序列。选择该模式后，在单机上用 **Render With Editor Closed** 启动，通过 **Watch** 查看两个阶段的进度。分布式版可在 **TrueODS Distributed → Multi-Machine Rendering** 中分配帧段。
 
-    两种渲染器的立体效果都正确。选 Path Tracing 后，以下各项会隐藏：
+    选 Path Tracing 后，以下各项会隐藏：
 
     - Samples Per Pane、Thin Detail Stability；
     - Warm Up Before First Frame，以及它下面的 Warm Up Frames / Warm Up Sparse Stride / Warm Up Full Frames；
@@ -368,7 +369,7 @@ MRQ Output 里提前的那 64 帧，就是为第 2、3 种预留的。
 
 *图：Render Passes、Simulation、Performance、Diagnostics 区，均为默认值。Performance 区的 Advanced 在截图里是展开的，Diagnostics 区是折叠的。*
 
-- **Render Passes**：目前只显示 “In development.”，是尚未提供的功能，没有可设置的内容。
+- **Render Passes**：在 Deferred 等距柱状全景输出中，勾选 **Depth、World Normal、World Position、Custom Stencil** 可导出对应的无损 EXR 通道。
 - **Simulation Warmup Frames**（默认 90）：写出第一帧之前先模拟多少帧。
     - 粒子、天气、飘落物这类动态效果在离线渲染开始时是空的，需要模拟一段时间才会达到平时在屏幕上的样子。
     - 每个任务只模拟一次，所以连续的帧范围仍然是连续的。

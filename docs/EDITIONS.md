@@ -29,6 +29,7 @@ For 360 top/bottom stereo, 8K is **8192 × 4096 per eye and 8192 × 8192 combine
 | Capability / workflow | Base edition | TrueODS Distributed |
 |---|---|---|
 | The four shared image capabilities | Included | Included |
+| RT Fidelity (1.2.0 preview, 360° top/bottom stereo) | Single workstation | Single workstation or multiple machines |
 | Single-machine rendering and resume after interruption | Included | Included |
 | User-organised shots or frame ranges | Supported | Supported |
 | **Engine-Level Temporal Lock** across segments and machines | Not included | Included |

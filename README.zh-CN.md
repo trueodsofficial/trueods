@@ -13,6 +13,27 @@
 >
 > 支持 **Unreal Engine 5.7 与 5.8 · Windows 64 位 · Movie Render Queue**。
 
+## 1.2.0 更新预览
+
+**Deferred 配合 Lumen** 仍是高效渲染无缝立体全景的推荐工作流。8K 双目实测中，病房平均每帧 **1 分 53 秒**，机库 **2 分 31 秒**，每眼均为 8192 × 4096。下图交替显示同一帧的左右眼，可观察前后景的立体视差。
+
+![Deferred 配合 Lumen 渲染的病房和机库，交替显示同一帧的左右眼](media/showcase/1.2.0/lumen-stereo.zh.gif)
+
+**RT Fidelity** 是 1.2.0 新增的可选渲染模式，支持 **360° 上下双目**。在机库和病房测试中，RT Fidelity 保留了接近 UE 内置 Path Tracing（128 采样）的画面细节。即使提高到 128 采样，机库后墙前的光雾和病房天花板上仍有可见的帧间闪动。RT Fidelity 在这两处更稳定，耗时约为其三分之一。
+
+| 8K 双目序列 | Deferred 配合 Lumen | RT Fidelity | UE Path Tracing 128 采样 | UE Path Tracing 32 采样 |
+| --- | ---: | ---: | ---: | ---: |
+| 病房 | 1 分 53 秒 | 16 分 55 秒 | 55 分 30 秒 | 14 分 09 秒 |
+| 机库 | 2 分 31 秒 | 14 分 06 秒 | 42 分 10 秒 | 10 分 56 秒 |
+
+每帧耗时是完整作业耗时除以实际渲染的 28 帧，其中交付 24 帧。机库的 RT Fidelity 与 Path Tracing 测试使用单张 RTX 5090。
+
+[病房全景与耗时](media/showcase/1.2.0/ward.zh.jpg) · [机库全景与耗时](media/showcase/1.2.0/hangar.zh.jpg) · [甲板全景中的无缝体积雾](media/showcase/1.2.0/dk-volumetrics.zh.jpg)
+
+[观看机库局部回放](media/showcase/1.2.0/hangar-stability.zh.webp) · [观看病房局部回放](media/showcase/1.2.0/ward-stability.zh.webp) · [1.2.0 更新说明](docs/CHANGELOG.zh-CN.md)
+
+两段回放均截取连续 24 帧，按原速 30 fps 同步比较 RT Fidelity、32 采样与 128 采样的路径追踪。感谢《Mulan2125》协助测试。
+
 ## 四项渲染能力，两版共有
 
 | 能力 | 解决什么问题 |
@@ -27,8 +48,6 @@
 Niagara 的 sprite 和拖尾（ribbon）使用默认设置即可无缝渲染，CPU 或 GPU 模拟均适用，不需要额外配置。也支持用于蒸汽、雨、浮尘和烟的粒子贴片，以及自定义雾效果。
 
 **这里的 8K 双眼**：360° 全景每眼为 **8192 × 4096**，上下双眼整图为 **8192 × 8192**。耗时随场景、设置与显卡变化，可用自己工程中的短序列估算整条镜头。
-
-<sub>本页性能数据使用插件 Version 67（v12）实测。</sub>
 
 ## 样片下载
 
