@@ -15,9 +15,9 @@ High-resolution **360° ODS and VR180 ODS rendering for Unreal Engine**. Create 
 
 ## 1.2.0 preview
 
-**Deferred with Lumen** remains the recommended workflow for fast, seamless stereo panoramas. In our 8K stereo tests, the ward averaged **1m 53s per frame** and the hangar **2m 31s**. Each eye is 8192 × 4096. The images below switch between the left and right eyes of a single frame to show parallax.
+**Deferred with Lumen** remains the recommended workflow for fast, seamless stereo panoramas. In our 8K stereo tests, the ward averaged **1m 53s per frame** and the hangar **2m 31s**. Each eye is 8192 × 4096. The animation plays the 24-frame sequence from the left eye, then replays the same frames from the right eye. Below each panorama, synchronized left- and right-eye details show how the foreground shifts against the background.
 
-![Deferred with Lumen: left and right eyes of the ward and hangar renders](media/showcase/1.2.0/lumen-stereo.en.gif)
+![Deferred with Lumen: ward and hangar sequences with the corresponding left- and right-eye details](media/showcase/1.2.0/lumen-stereo.en.gif)
 
 **RT Fidelity** is a new optional renderer for **360° top/bottom stereo**. In our hangar and ward shots, it retained detail comparable to Unreal Engine Path Tracing at 128 samples. Some flicker remained at 128 samples in the light on the hangar wall and across the ward ceiling. Both areas held steadier with RT Fidelity at about one-third of the render time.
 
@@ -30,9 +30,19 @@ Average time per stereo frame is the elapsed time for the full job divided by 28
 
 [Ward panorama and timings](media/showcase/1.2.0/ward.en.jpg) · [Hangar panorama and timings](media/showcase/1.2.0/hangar.en.jpg) · [Seamless volumetrics across the ship deck](media/showcase/1.2.0/dk-volumetrics.en.jpg)
 
-[Watch the hangar detail](media/showcase/1.2.0/hangar-stability.en.webp) · [Watch the ward detail](media/showcase/1.2.0/ward-stability.en.webp) · [1.2.0 update notes](docs/CHANGELOG.md)
+### Four render settings in motion
 
-Both clips compare RT Fidelity with Path Tracing at 32 and 128 samples over 24 consecutive frames at the original 30 fps. Special thanks to Mulan2125 for helping test TrueODS.
+Each clip uses 24 consecutive stereo frames at the original 30 fps. The top view is one continuous left-eye panorama. Its four vertical strips show, from left to right, **RT Fidelity**, **Unreal Engine Path Tracing at 128 samples**, **Deferred with Lumen**, and **Unreal Engine Path Tracing at 32 samples**. All four strips advance together. The close-ups below show the same part of the scene with RT Fidelity and both Path Tracing sample counts.
+
+**Hangar · frames 2503–2526.** Watch the light in the fog along the back wall.
+
+![Hangar panorama in four moving strips with synchronized close-ups of the fog](media/showcase/1.2.0/hangar-stability.en.webp)
+
+**Ward · frames 3800–3823.** Watch the shading across the ceiling as the camera moves.
+
+![Ward panorama in four moving strips with synchronized close-ups of the ceiling](media/showcase/1.2.0/ward-stability.en.webp)
+
+Special thanks to Mulan2125 for helping test TrueODS. [1.2.0 update notes](docs/CHANGELOG.md)
 
 ## Four capabilities. Both editions.
 

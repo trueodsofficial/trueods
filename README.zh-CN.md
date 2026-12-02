@@ -15,9 +15,9 @@
 
 ## 1.2.0 更新预览
 
-**Deferred 配合 Lumen** 仍是高效渲染无缝立体全景的推荐工作流。8K 双目实测中，病房平均每帧 **1 分 53 秒**，机库 **2 分 31 秒**，每眼均为 8192 × 4096。下图交替显示同一帧的左右眼，可观察前后景的立体视差。
+**Deferred 配合 Lumen** 仍是高效渲染无缝立体全景的推荐工作流。8K 双目实测中，病房平均每帧 **1 分 53 秒**，机库 **2 分 31 秒**，每眼均为 8192 × 4096。动图先播放左眼的连续 24 帧，再用右眼回放同一段。每个全景下方同步显示左右眼的局部，便于观察前景相对背景的位移。
 
-![Deferred 配合 Lumen 渲染的病房和机库，交替显示同一帧的左右眼](media/showcase/1.2.0/lumen-stereo.zh.gif)
+![Deferred 配合 Lumen 渲染的病房和机库动画，下方显示对应的左右眼局部](media/showcase/1.2.0/lumen-stereo.zh.gif)
 
 **RT Fidelity** 是 1.2.0 新增的可选渲染模式，支持 **360° 上下双目**。在机库和病房测试中，RT Fidelity 保留了接近 UE 内置 Path Tracing（128 采样）的画面细节。即使提高到 128 采样，机库后墙前的光雾和病房天花板上仍有可见的帧间闪动。RT Fidelity 在这两处更稳定，耗时约为其三分之一。
 
@@ -30,9 +30,19 @@
 
 [病房全景与耗时](media/showcase/1.2.0/ward.zh.jpg) · [机库全景与耗时](media/showcase/1.2.0/hangar.zh.jpg) · [甲板全景中的无缝体积雾](media/showcase/1.2.0/dk-volumetrics.zh.jpg)
 
-[观看机库局部回放](media/showcase/1.2.0/hangar-stability.zh.webp) · [观看病房局部回放](media/showcase/1.2.0/ward-stability.zh.webp) · [1.2.0 更新说明](docs/CHANGELOG.zh-CN.md)
+### 四种渲染设置的原速对比
 
-两段回放均截取连续 24 帧，按原速 30 fps 同步比较 RT Fidelity、32 采样与 128 采样的路径追踪。感谢《Mulan2125》协助测试。
+每个镜头取连续 24 个双目帧，以原速 30 fps 播放。上方的完整左眼全景由四条竖幅原位拼成，从左至右依次为 **RT Fidelity**、**UE 内置路径追踪（128 采样）**、**Deferred（启用 Lumen）**、**UE 内置路径追踪（32 采样）**。四条画面逐帧同步，下方同时放大 RT Fidelity 和两档路径追踪的同一区域。
+
+**机库 · 第 2503–2526 帧。** 留意后墙前雾层里的体积光。
+
+![机库全景四条竖幅同步播放，下方放大雾中的光照](media/showcase/1.2.0/hangar-stability.zh.webp)
+
+**病房 · 第 3800–3823 帧。** 留意镜头移动时天花板上的明暗过渡。
+
+![病房全景四条竖幅同步播放，下方放大天花板的光照](media/showcase/1.2.0/ward-stability.zh.webp)
+
+感谢《Mulan2125》协助测试。[1.2.0 更新说明](docs/CHANGELOG.zh-CN.md)
 
 ## 四项渲染能力，两版共有
 
