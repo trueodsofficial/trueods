@@ -15,9 +15,9 @@ High-resolution **360° ODS and VR180 ODS rendering for Unreal Engine**. Create 
 
 ## 1.2.0 preview
 
-**Deferred with Lumen** remains the recommended workflow for fast, seamless stereo panoramas. In our 8K stereo tests, the ward averaged **1m 53s per frame** and the hangar **2m 31s**. Each eye is 8192 × 4096. The animation plays the 24-frame sequence from the left eye, then replays the same frames from the right eye. Below each panorama, synchronized left- and right-eye details show how the foreground shifts against the background.
+**Deferred with Lumen** remains the recommended workflow for fast, seamless stereo panoramas. In our 8K stereo tests, the ward averaged **1m 53s per frame** and the hangar **2m 31s**. Each eye is 8192 × 4096. Each scene alternates between the left and right eyes of a single stereo frame. Watch how the foreground figures shift relative to the background.
 
-![Deferred with Lumen: ward and hangar sequences with the corresponding left- and right-eye details](media/showcase/1.2.0/lumen-stereo.en.gif)
+![Ward and hangar renders with Deferred and Lumen, alternating between the two eyes of one stereo frame](media/showcase/1.2.0/lumen-stereo.en.gif)
 
 **RT Fidelity** is a new optional renderer for **360° top/bottom stereo**. In our hangar and ward shots, it retained detail comparable to Unreal Engine Path Tracing at 128 samples. Some flicker remained at 128 samples in the light on the hangar wall and across the ward ceiling. Both areas held steadier with RT Fidelity at about one-third of the render time.
 
@@ -38,7 +38,11 @@ Each clip uses 24 consecutive stereo frames at the original 30 fps. The top view
 
 ![Hangar panorama in four moving strips with synchronized close-ups of the fog](media/showcase/1.2.0/hangar-stability.en.webp)
 
-**Ward · frames 3800–3823.** Watch the shading across the ceiling as the camera moves.
+**Hangar detail · one view, four render settings.** The four panels show the same part of the hangar at the same instant. Follow the cone of light above the figures and the pools of light on the floor as the 24 frames play at 30 fps.
+
+![Synchronized side-by-side views of the hangar light and figures with RT Fidelity, 128-sample Path Tracing, Deferred with Lumen and 32-sample Path Tracing](media/showcase/1.2.0/hangar-light-and-figures.en.webp)
+
+**Ward · frames 3800–3823.** The sequence plays forward and then backward. Watch the shading across the ceiling as the camera moves.
 
 ![Ward panorama in four moving strips with synchronized close-ups of the ceiling](media/showcase/1.2.0/ward-stability.en.webp)
 
