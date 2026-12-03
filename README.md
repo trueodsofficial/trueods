@@ -34,9 +34,11 @@ Average time per stereo frame is the elapsed time for the full job divided by 28
 
 All four panels show the same area at the same instant. From left to right they show **RT Fidelity**, **UE Path Tracing at 128 samples**, **Deferred with Lumen** and **UE Path Tracing at 32 samples**.
 
-**Hangar.** Follow the overhead light and the pools of light around the figures as the shot plays at 30 fps.
+#### New in 1.2.0 · RT Fidelity hangar comparison
 
-![The same hangar light and foreground figures rendered four ways, playing in sync](media/showcase/1.2.0/hangar-light-and-figures.en.webp)
+Compare **RT Fidelity** in the first panel with **128-sample UE Path Tracing** in the second. Watch the light around the figures at 30 fps. In this shot, the lighting held steadier with RT Fidelity, which averaged **14m 06s** per stereo frame versus **42m 10s** with Path Tracing.
+
+![TrueODS 1.2.0 RT Fidelity compared with three other render settings on the same hangar shot](media/showcase/1.2.0/hangar-light-and-figures.en.webp)
 
 **Ward.** Compare the light around the two figures and its falloff onto the floor. The shot plays forward and back at 30 fps.
 

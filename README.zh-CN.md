@@ -34,9 +34,11 @@
 
 四列同步播放同一块区域，从左到右依次为 **RT Fidelity**、**UE 内置路径追踪（128 采样）**、**Deferred（启用 Lumen）**、**UE 内置路径追踪（32 采样）**。
 
-**机库。** 看人物上方的灯束和脚下的光斑，比较原速播放时的明暗变化。
+#### 1.2.0 新增 RT Fidelity 渲染模式 · 机库实测对比
 
-![机库灯束和前景人物在四种渲染设置下同步播放](media/showcase/1.2.0/hangar-light-and-figures.zh.webp)
+对照第一栏的 **RT Fidelity** 和第二栏的 **UE 路径追踪（128 采样）**，以 30 fps 观察人物周围的光照。这个镜头中，RT Fidelity 的光照更稳定，每个双目帧平均用时 **14 分 06 秒**，128 采样路径追踪为 **42 分 10 秒**。
+
+![TrueODS 1.2.0 新增的 RT Fidelity 与另外三种设置渲染同一机库区域的同步对比](media/showcase/1.2.0/hangar-light-and-figures.zh.webp)
 
 **病房。** 看两个人物的轮廓、头顶的光照以及前方地面。镜头以 30 fps 正放、倒放往返。
 
