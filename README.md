@@ -36,9 +36,9 @@ All four panels show the same area at the same instant. From left to right they 
 
 #### New in 1.2.0 · RT Fidelity hangar comparison
 
-Compare **RT Fidelity** in the first panel with **128-sample UE Path Tracing** in the second. Watch the light around the figures at 30 fps. In this shot, the lighting held steadier with RT Fidelity, which averaged **14m 06s** per stereo frame versus **42m 10s** with Path Tracing.
+The top row shows the hangar shot. Directly below each view, a synchronized close-up shows the same patch of volumetric light. Compare **RT Fidelity** in the first column with **128-sample UE Path Tracing** in the second. The light held steadier with RT Fidelity, which averaged **14m 06s** per stereo frame in this shot, compared with **42m 10s** for Path Tracing.
 
-![TrueODS 1.2.0 RT Fidelity compared with three other render settings on the same hangar shot](media/showcase/1.2.0/hangar-light-and-figures.en.webp)
+![Four render settings showing the hangar above and synchronized close-ups of the volumetric light directly below](media/showcase/1.2.0/hangar-light-and-figures.en.webp)
 
 **Ward.** Compare the light around the two figures and its falloff onto the floor. The shot plays forward and back at 30 fps.
 
