@@ -32,19 +32,15 @@ Average time per stereo frame is the elapsed time for the full job divided by 28
 
 ### Four render settings in motion
 
-Each clip uses 24 consecutive stereo frames at the original 30 fps. The top view is one continuous left-eye panorama. Its four vertical strips show, from left to right, **RT Fidelity**, **Unreal Engine Path Tracing at 128 samples**, **Deferred with Lumen**, and **Unreal Engine Path Tracing at 32 samples**. All four strips advance together. The close-ups below show the same part of the scene with RT Fidelity and both Path Tracing sample counts.
+All four panels show the same area at the same instant. From left to right they show **RT Fidelity**, **UE Path Tracing at 128 samples**, **Deferred with Lumen** and **UE Path Tracing at 32 samples**.
 
-**Hangar · frames 2503–2526.** Watch the light in the fog along the back wall.
+**Hangar.** Follow the overhead light and the pools of light around the figures as the shot plays at 30 fps.
 
-![Hangar panorama in four moving strips with synchronized close-ups of the fog](media/showcase/1.2.0/hangar-stability.en.webp)
+![The same hangar light and foreground figures rendered four ways, playing in sync](media/showcase/1.2.0/hangar-light-and-figures.en.webp)
 
-**Hangar detail · one view, four render settings.** The four panels show the same part of the hangar at the same instant. Follow the cone of light above the figures and the pools of light on the floor as the 24 frames play at 30 fps.
+**Ward.** Compare the light around the two figures and its falloff onto the floor. The shot plays forward and back at 30 fps.
 
-![Synchronized side-by-side views of the hangar light and figures with RT Fidelity, 128-sample Path Tracing, Deferred with Lumen and 32-sample Path Tracing](media/showcase/1.2.0/hangar-light-and-figures.en.webp)
-
-**Ward · frames 3800–3823.** The sequence plays forward and then backward. Watch the shading across the ceiling as the camera moves.
-
-![Ward panorama in four moving strips with synchronized close-ups of the ceiling](media/showcase/1.2.0/ward-stability.en.webp)
+![Four synchronized views of the same ward figures, overhead light and foreground floor](media/showcase/1.2.0/ward-light-and-figures.en.webp)
 
 Special thanks to Mulan2125 for helping test TrueODS. [1.2.0 update notes](docs/CHANGELOG.md)
 

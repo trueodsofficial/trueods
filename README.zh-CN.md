@@ -30,21 +30,17 @@
 
 [病房全景与耗时](media/showcase/1.2.0/ward.zh.jpg) · [机库全景与耗时](media/showcase/1.2.0/hangar.zh.jpg) · [甲板全景中的无缝体积雾](media/showcase/1.2.0/dk-volumetrics.zh.jpg)
 
-### 四种渲染设置的原速对比
+### 四种渲染设置的动态对比
 
-每个镜头取连续 24 个双目帧，以原速 30 fps 播放。上方的完整左眼全景由四条竖幅原位拼成，从左至右依次为 **RT Fidelity**、**UE 内置路径追踪（128 采样）**、**Deferred（启用 Lumen）**、**UE 内置路径追踪（32 采样）**。四条画面逐帧同步，下方同时放大 RT Fidelity 和两档路径追踪的同一区域。
+四列同步播放同一块区域，从左到右依次为 **RT Fidelity**、**UE 内置路径追踪（128 采样）**、**Deferred（启用 Lumen）**、**UE 内置路径追踪（32 采样）**。
 
-**机库 · 第 2503–2526 帧。** 留意后墙前雾层里的体积光。
+**机库。** 看人物上方的灯束和脚下的光斑，比较原速播放时的明暗变化。
 
-![机库全景四条竖幅同步播放，下方放大雾中的光照](media/showcase/1.2.0/hangar-stability.zh.webp)
+![机库灯束和前景人物在四种渲染设置下同步播放](media/showcase/1.2.0/hangar-light-and-figures.zh.webp)
 
-**机库局部 · 同一区域，四种渲染设置。** 四栏取自同一时刻、同一位置。原速播放这 24 帧时，可以沿着人物头顶的光束看到脚下的光斑，对照光照在连续帧中的变化。
+**病房。** 看两个人物的轮廓、头顶的光照以及前方地面。镜头以 30 fps 正放、倒放往返。
 
-![机库人物与灯束局部的四栏同步对比，从左到右为 RT Fidelity、128 采样路径追踪、启用 Lumen 的 Deferred、32 采样路径追踪](media/showcase/1.2.0/hangar-light-and-figures.zh.webp)
-
-**病房 · 第 3800–3823 帧。** 镜头先正放再倒放，留意天花板上的明暗过渡。
-
-![病房全景四条竖幅同步播放，下方放大天花板的光照](media/showcase/1.2.0/ward-stability.zh.webp)
+![病房中相同的人物、顶光和地面在四种渲染设置下同步往返播放](media/showcase/1.2.0/ward-light-and-figures.zh.webp)
 
 感谢《Mulan2125》协助测试。[1.2.0 更新说明](docs/CHANGELOG.zh-CN.md)
 
